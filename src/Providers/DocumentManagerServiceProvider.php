@@ -1,5 +1,6 @@
 <?php namespace EvolutionCMS\DocumentManager\Providers;
 
+use EvolutionCMS\DocumentManager\Listeners\LegacyEventBridge;
 use EvolutionCMS\DocumentManager\Services\DocumentManager;
 use Illuminate\Support\ServiceProvider;
 
@@ -15,5 +16,15 @@ class DocumentManagerServiceProvider extends ServiceProvider
         $this->app->singleton('DocumentManager', function ($app) {
             return new DocumentManager($app);
         });
+    }
+
+    /**
+     * Bootstrap the package services.
+     *
+     * @return void
+     */
+    public function boot()
+    {
+        LegacyEventBridge::register($this->app->make('events'));
     }
 }
